@@ -73,12 +73,21 @@ function main() {
     .readdirSync('/input')
     .filter((name) => name.endsWith('.in'))
     .sort();
-  if (names.length === 0) return;
-  const name = names[0];
-  const data = fs.readFileSync('/input/' + name);
-  const answer = filterBuffer(data);
+  if (names.length === 0) {
+    // The contract guarantees one <id>.in, so this only fires on a setup
+    // mistake; say so on stderr instead of failing silently, but still
+    // exit 0 -- there is no <id> whose answer file could be written.
+    console.error('jsonl-filter: no .in file in /input; nothing to do');
+    return;
+  }
   fs.mkdirSync('/output', { recursive: true });
-  fs.writeFileSync('/output/' + name.slice(0, -3) + '.out', answer);
+  // Normally exactly one name; if several .in files are present, answer
+  // each of them rather than silently dropping all but the first.
+  for (const name of names) {
+    const data = fs.readFileSync('/input/' + name);
+    const answer = filterBuffer(data);
+    fs.writeFileSync('/output/' + name.slice(0, -3) + '.out', answer);
+  }
 }
 
 if (require.main === module) main();
