@@ -5,7 +5,7 @@
 # jsonl-filter-b32
 
 Entry for the make.fun bounty
-[First to pass: JSONL object filter in Node 22](https://make.fun/c/u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7):
+[First to pass: JSONL object filter in Node 22](https://make.fun/bounty/u-hazel-marten-61-8892-first-to-pass-jsonl-object-e64297e7):
 keep only the lines of a JSON Lines file that are top-level JSON objects,
 byte for byte as read, and drop everything else.
 
